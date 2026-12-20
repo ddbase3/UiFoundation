@@ -82,3 +82,5 @@ The shared feature-enabled Settings base makes its injected `IAuthorizationServi
 ## Protected administration entries
 
 `AbstractAdministrationSettingsTab` extends the existing feature-backed tab contract and requires an explicit native `system/admin` decision as well as its own feature grant. `SettingsAdministrationAccess` is a small reusable caller of the existing `IAuthorizationService`, not an additional authorization authority, storage or policy evaluator. Displays must check access independently of navigation.
+
+`Settings/AudienceSummary` is the pure shared presentation of described audience rules for administration lists; it retains technical IDs and does not resolve memberships, authorize requests or change expressions.

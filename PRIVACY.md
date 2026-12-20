@@ -216,3 +216,9 @@ Concrete plugins own their display processing and security evidence.
 ### Settings integration (November 2026)
 
 The administrative settings helper asks the existing IAuthorizationService for native administrator and feature decisions. It stores no permissions, tokens or user data.
+
+## Mailing integration
+
+Audience editor and search-scope contracts provide no storage; the configured host owner authorizes search and supplies eligible native identifiers.
+
+AudienceSummary produces in-memory presentation labels from the supplied audience rows and catalogs, including explicit identifiers. It neither looks up users nor stores, logs or transmits those labels. The consuming authorized display owns disclosure and escaping.
