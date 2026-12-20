@@ -84,3 +84,10 @@ The shared feature-enabled Settings base makes its injected `IAuthorizationServi
 `AbstractAdministrationSettingsTab` extends the existing feature-backed tab contract and requires an explicit native `system/admin` decision as well as its own feature grant. `SettingsAdministrationAccess` is a small reusable caller of the existing `IAuthorizationService`, not an additional authorization authority, storage or policy evaluator. Displays must check access independently of navigation.
 
 `Settings/AudienceSummary` is the pure shared presentation of described audience rules for administration lists; it retains technical IDs and does not resolve memberships, authorize requests or change expressions.
+
+The shared IAudienceEditor row contract is implemented by ClientStack. Host composition
+sets IAudienceEditor::ROLE_CRITERION_PARAMETER to its discoverable role criterion
+when role rows are supported. Native group/role options are presentation metadata,
+not authorization. Criteria may mark an array item schema with
+"x-base3-options": "native-groups" for UI-only native-group suggestions from
+IUsermanager. The original criterion schema remains the runtime validation contract.

@@ -2,11 +2,24 @@
 
 namespace Base3\UiFoundation\Api;
 
-/** Host-specific catalog and round-trip of shared audience editor rows. */
+/** Shared audience row grammar with host-provided native role and group metadata. */
 interface IAudienceEditor {
-	/** @return list<array{name:string,schema:array}> Discoverable criteria, read-only. */
+
+	/** Static composition parameter naming the host's discoverable native role criterion. */
+	public const ROLE_CRITERION_PARAMETER = 'audienceRoleCriterion';
+
+	/**
+	 * @return list<array{name:string,schema:array}> Discoverable criteria with UI-only options
+	 * @throws \Throwable On unavailable or conflicting criterion metadata
+	 * @sideEffects None; UI options never constrain runtime validation.
+	 */
 	public function getCriteria(): array;
-	/** @return list<array{id:int,label:string}> Native roles offered by the host, read-only. */
+	/**
+	 * Offers role metadata from the host usermanager, not effective grants.
+	 * @return list<array{id:int,label:string}> Available native role options
+	 * @throws \Throwable On catalog failure
+	 * @sideEffects None.
+	 */
 	public function getRoleOptions(): array;
 	/**
 	 * @param array $rows Untrusted editor rows

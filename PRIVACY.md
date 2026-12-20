@@ -222,3 +222,8 @@ The administrative settings helper asks the existing IAuthorizationService for n
 Audience editor and search-scope contracts provide no storage; the configured host owner authorizes search and supplies eligible native identifiers.
 
 AudienceSummary produces in-memory presentation labels from the supplied audience rows and catalogs, including explicit identifiers. It neither looks up users nor stores, logs or transmits those labels. The consuming authorized display owns disclosure and escaping.
+
+The shared audience editor contract defines presentation metadata and logical row
+expressions, but performs no identity lookup, persistence or network transfer itself.
+The host authorization boundary remains responsible for protecting catalog access,
+including native role and group labels.
