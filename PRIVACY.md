@@ -227,3 +227,7 @@ The shared audience editor contract defines presentation metadata and logical ro
 expressions, but performs no identity lookup, persistence or network transfer itself.
 The host authorization boundary remains responsible for protecting catalog access,
 including native role and group labels.
+
+### Execution policy presentation
+
+`Settings/JobExecutionPolicySummary` formats the policy values passed in by an authorized consuming UI into plain display text, using the supplied schema and translation callbacks. It skips internal instance identifiers. Custom policy parameters can contain identifiable or confidential data; the consumer owns the display and export boundary. The helper has no persistence, network transport, state mutation or authorization behavior.

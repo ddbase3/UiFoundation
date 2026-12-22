@@ -85,6 +85,8 @@ The shared feature-enabled Settings base makes its injected `IAuthorizationServi
 
 `Settings/AudienceSummary` is the pure shared presentation of described audience rules for administration lists; it retains technical IDs and does not resolve memberships, authorize requests or change expressions.
 
+`Settings/JobExecutionPolicySummary::summarize()` provides the equivalent read-only presentation of an existing configured scheduling policy using the discovered options and schemas from `JobExecutionPolicyResolver`. Mailings and DataDock use this shared helper for policy labels, localized parameter values and nested policy summaries. The consuming display supplies its own translated labels. The helper does not resolve or execute the policy, write state, authorize access or expose internal policy instance IDs in its text.
+
 The shared IAudienceEditor row contract is implemented by ClientStack. Host composition
 sets IAudienceEditor::ROLE_CRITERION_PARAMETER to its discoverable role criterion
 when role rows are supported. Native group/role options are presentation metadata,
