@@ -93,3 +93,7 @@ when role rows are supported. Native group/role options are presentation metadat
 not authorization. Criteria may mark an array item schema with
 "x-base3-options": "native-groups" for UI-only native-group suggestions from
 IUsermanager. The original criterion schema remains the runtime validation contract.
+
+## Page-template contract
+
+`UiFoundation\\Api\\IPageTemplate` extends the existing BASE3 `IDisplay` contract and describes the page layout slots exposed by a discoverable implementation. A project can provide different templates without making the CMS depend on a particular project design. Slot definitions are code-owned; CMS storage only holds assignments. The contract is available to other UI applications independent of ContentManagement.

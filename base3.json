@@ -1,8 +1,8 @@
 {
 	"manifestVersion": 1,
 	"name": "UiFoundation",
-	"namespace": "Base3\\UiFoundation",
-	"version": "5.0.4",
+	"namespace": "UiFoundation",
+	"version": "4.4.0",
 	"description": "Framework-agnostic UI semantics and shared UI contracts for BASE3.",
 	"license": "GPL-3.0-or-later",
 	"maintainers": [
@@ -14,6 +14,6 @@
 	],
 	"repository": "https://github.com/ddbase3/UiFoundation",
 	"dependencies": {
-		"CoreFoundation": ">=5.1.6"
+		"Base3Framework": ">=4.10.0"
 	}
 }
