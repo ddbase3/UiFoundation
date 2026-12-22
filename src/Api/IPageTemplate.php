@@ -1,8 +1,8 @@
 <?php declare(strict_types=1);
 
-namespace UiFoundation\Api;
+namespace Base3\UiFoundation\Api;
 
-use Base3\Api\IDisplay;
+use Base3\CoreFoundation\Api\IDisplay;
 
 /** Shared UI contract for a class-defined page layout, independent of the page source. */
 interface IPageTemplate extends IDisplay {

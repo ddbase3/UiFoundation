@@ -94,6 +94,10 @@ not authorization. Criteria may mark an array item schema with
 "x-base3-options": "native-groups" for UI-only native-group suggestions from
 IUsermanager. The original criterion schema remains the runtime validation contract.
 
-## Page-template contract
+## CMS-neutral page-template contract
 
-`UiFoundation\\Api\\IPageTemplate` extends the existing BASE3 `IDisplay` contract and describes the page layout slots exposed by a discoverable implementation. A project can provide different templates without making the CMS depend on a particular project design. Slot definitions are code-owned; CMS storage only holds assignments. The contract is available to other UI applications independent of ContentManagement.
+`Api/IPageTemplate` extends the existing `IDisplay` contract with a stable
+`getSlots()` declaration for content and navigation. It does not own
+CMS persistence, rendering services or a project layout. Concrete template
+implementations are discovered through the existing `IClassMap`. A site
+project supplies HTML, styles, assets and translations.

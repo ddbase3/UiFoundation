@@ -231,3 +231,9 @@ including native role and group labels.
 ### Execution policy presentation
 
 `Settings/JobExecutionPolicySummary` formats the policy values passed in by an authorized consuming UI into plain display text, using the supplied schema and translation callbacks. It skips internal instance identifiers. Custom policy parameters can contain identifiable or confidential data; the consumer owns the display and export boundary. The helper has no persistence, network transport, state mutation or authorization behavior.
+
+## Shared page template definition
+
+The `IPageTemplate` contract defines display slots only. UiFoundation adds
+no schema, content copies, external recipients or new retention processing.
+CMS implementations and site projects own the actual rendering and data.
