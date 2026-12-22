@@ -53,3 +53,7 @@ UiFoundation is intended to be a long-lived, low-level dependency that higher-le
 ## Authorization audience administration backend
 
 `IAuthorizationAudienceAdministrationService` is an optional UI-facing port for the two reusable ClientStack administration displays. It does not define a new authorization authority or a second rights store. Each host owns data, validates rows, authorizes actual actions and persists its own groups and feature audience expressions.
+
+## Page-template contract
+
+`UiFoundation\\Api\\IPageTemplate` extends the existing BASE3 `IDisplay` contract and describes the page layout slots exposed by a discoverable implementation. A project can provide different templates without making the CMS depend on a particular project design. Slot definitions are code-owned; CMS storage only holds assignments. The contract is available to other UI applications independent of ContentManagement.
